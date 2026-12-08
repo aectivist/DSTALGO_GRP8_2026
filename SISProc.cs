@@ -344,6 +344,17 @@ namespace FinalProject_DSTALGO
             return false;
         }
 
+        /*
+         TODO (finish later): status-code workaround for the API methods
+         - Swap the bool returns (POST/PUT/DELETE) for status codes so callers know WHY something failed,
+           e.g. an enum or int modeled after HTTP:
+             200 OK, 201 Created, 400 Bad Request (invalid input), 404 Not Found (ID not in store),
+             409 Conflict (duplicate username/course code), 507 Store Full (ListArrayADT capacity hit), 500 Error (exception)
+         - Finish PUT (EditStudentInfo / EditTeacherInfo / EditCourseInfo): find by ID, replace, return 200 or 404.
+         - Use these codes in Dashboard's teacher "Editting" option (currently prints "FIX THIS ASAP")
+           to show the right message instead of the generic catch block.
+        */
+
         //PUT - returns true if an item is updated, otherwise it remains false
         //public bool EditStudentInfo(Students item)
         //{
