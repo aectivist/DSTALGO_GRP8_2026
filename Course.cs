@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FinalProject_DSTALGO
 {
-    internal class Course<T>
+    internal class Course
     {
         int TeacherID { get; set; }
         public string CourseCode { get; set; }
@@ -15,10 +15,10 @@ namespace FinalProject_DSTALGO
         public int MaxSlots { get; set; }
         public DateTime Schedule { get; set; }
         public string CourseRoom { get; set; }
-        public T[] AcceptedStudents { get; set; }
+        public Students[] AcceptedStudents { get; set; }
 
         public ListArrayADT<Students> EnrolledStudent = new ListArrayADT<Students>(100);
-        SISProc SIS = new SISProc();
+        
 
         public Course(int TeacherID)
         {
@@ -58,15 +58,15 @@ namespace FinalProject_DSTALGO
 
         public void EnrollStudent(Students student)
         {
-            SIS.EnrolledStudent.Add(student);
+            EnrolledStudent.Add(student);
         }
 
         public void DropStudent(Students student)
         {
-            int index = SIS.EnrolledStudent.Find(student);
+            int index = EnrolledStudent.Find(student);
             if (index != -1)
             {
-                SIS.EnrolledStudent.Remove(index);
+                EnrolledStudent.Remove(index);
             }
         }
 

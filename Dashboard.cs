@@ -132,8 +132,27 @@ TODOS:
                 }
                 else if (choice == "2")
                 {
-                    Console.WriteLine("Course Offerings - Coming Soon");
-                    Courses(teacher.teacherId);
+                    try
+                    {
+                        Console.WriteLine("Are you creating or editting? (1: Creating, 2: Editting)");
+                        string decision = Console.ReadLine();
+                        if (decision == "1")
+                        {
+                            Courses(teacher.teacherId);
+                        }
+                        else if (decision == "2")
+                        {
+                            Console.WriteLine("FIX THIS ASAP");
+                        }
+                        
+                    }
+                    catch (Exception e)
+                    {
+                        Console.Clear();
+                        Console.WriteLine($"{e.Message}");
+                        Console.WriteLine("Please try again in a few.");
+
+                    }
                     Console.ReadKey();
                 }
                 else if (choice == "3")
@@ -158,7 +177,7 @@ TODOS:
         {
             if (TeacherPerms)
             {
-                Course<Students> courses = new Course<Students>(teacherId);
+                Course courses = new Course(teacherId);
                 Console.WriteLine("Editted!");
 
             }

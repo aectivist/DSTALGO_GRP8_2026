@@ -94,7 +94,7 @@ namespace FinalProject_DSTALGO
             return -1;
         }
 
-        public void Display()
+        public void Display()//wdym by this kim T~T
         {
             if (IsEmpty())
             {

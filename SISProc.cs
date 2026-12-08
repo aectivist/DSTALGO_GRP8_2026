@@ -13,7 +13,7 @@ This should hold function, register, student information, etc. etc. etc.
 This is our QueueADT
 
 Functions:
-- Login
+- Login     
 - Register
 
 Student
@@ -34,7 +34,7 @@ X) Exit
 """
 
 Teacher
-- view profile
+- view profile 
 - create/edit/delete course offerrings
 """ Example:
 Hello Lastname, FirstName!
@@ -66,10 +66,8 @@ namespace FinalProject_DSTALGO
         public ListArrayADT<Teachers> TeacherStore = new ListArrayADT<Teachers>(100);
 
         //Course Offerings Store
-        public ListArrayADT<string> CourseOfferings = new ListArrayADT<string>(100);
+        public ListArrayADT<Course> CourseOfferings = new ListArrayADT<Course>(100);
 
-        //Enrolled Students Store
-        public ListArrayADT<Students> EnrolledStudent = new ListArrayADT<Students>(100);
 
         
 
@@ -92,7 +90,9 @@ namespace FinalProject_DSTALGO
             }
             else if (choice.ToLower() == "x")
             {
-                Console.WriteLine("Exiting the program...");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.WriteLine("Thanks for using the program!\nAuthors: Valdepenas, Baguyo, Reyes, Olaes");
+                Console.ForegroundColor = ConsoleColor.White;
                 Environment.Exit(0);
             }
             else
@@ -125,7 +125,7 @@ namespace FinalProject_DSTALGO
                     Students student = StudentStore.Get(i);
 
                     if (student.Username.ToLower() == Username.ToLower() &&
-                        student.Password.ToLower() == Password.ToLower())
+                        student.Password == Password)
                     {
                         CurrentLoginID = student.StudentId.ToString();
 
@@ -157,8 +157,8 @@ namespace FinalProject_DSTALGO
                 Console.Write("Please Enter Your Password: ");
                 string Password = Console.ReadLine();
 
-                // Search StudentStore
-                for (int i = 0; i < StudentStore.Count(); i++)
+                // Search TeacherStore
+                for (int i = 0; i < TeacherStore.Count(); i++)
                 {
                     Teachers teacher = TeacherStore.Get(i);
 
@@ -270,5 +270,84 @@ namespace FinalProject_DSTALGO
         }
 
 
+        /*
+         API RELATED STUFF
+        Similar to REST API, we have the following:
+        GET - that retrieves information
+        POST - posts new info to store
+        PUT - updates an existing item
+        PATCH - Modify
+        DELETE - Removes a resource
+
+        This allows us to easily manipulate the data store of ALL items (student, teacher, and course) to better accomodate other classes
+        also hopefully increases readability in a way
+         */
+
+        //GET - gets ALL current items within the store
+        public ListArrayADT<Students> RetrieveStudentData()
+        {
+            return StudentStore;
+        }
+
+        public ListArrayADT<Teachers> RetrieveTeacherData()
+        {
+            return TeacherStore;
+        }
+
+        public ListArrayADT<Course> RetrieveCourseData()
+        {
+            return CourseOfferings;
+        }
+
+        //POST - returns true if item was updated, otherwise returns false
+
+        public bool AddStudentInfo(Students item)
+        {
+            try
+            {
+                StudentStore.Add(item);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+
+        }
+
+        public bool AddTeacherInfo(Teachers item)
+        {
+            try
+            {
+                TeacherStore.Add(item);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        public bool AddCourseInfo(Course item)
+        {
+            try
+            {
+                CourseOfferings.Add(item);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        //PUT - returns true if an item is updated, otherwise it remains false
+        //public bool EditStudentInfo(Students item)
+        //{
+        //    StudentStore.
+        //}
     }
 }
