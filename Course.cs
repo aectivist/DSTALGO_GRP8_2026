@@ -3,71 +3,84 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
+using static System.Reflection.Metadata.BlobBuilder;
 
 namespace FinalProject_DSTALGO
 {
     internal class Course
     {
-        int TeacherID { get; set; }
+        public const double FeePerUnit = 1000;
+
+        public int TeacherID { get; set; }
         public string CourseCode { get; set; }
         public string CourseName { get; set; }
         public int Units { get; set; }
         public int MaxSlots { get; set; }
         public DateTime Schedule { get; set; }
         public string CourseRoom { get; set; }
-        public Students[] AcceptedStudents { get; set; }
+        public ListArrayADT<Students> AcceptedStudents { get; set; } = new ListArrayADT<Students>(100);
 
-        public ListArrayADT<Students> EnrolledStudent = new ListArrayADT<Students>(100);
-        
+        public QueueADT<Students> PendingStudents = new QueueADT<Students>(100);
 
-        public Course(int TeacherID)
+
+        public Course(int TeacherID, string Code, string Name, string Room, int Units, int Slots, DateTime ScheduleCourse)
         {
-            try
-            {
-                Console.Write("Enter Course Code: ");
-                string Code = Console.ReadLine();
-                Console.Write("\nEnter Course Name: ");
-                string Name = Console.ReadLine();
-                Console.Write("\nEnter Course Room: ");
-                string Room = Console.ReadLine();
-                Console.Write("\nEnter Course Units: ");
-                int Units = int.Parse(Console.ReadLine());
-                Console.Write("\nEnter Maximum Slots: ");
-                int Slots = int.Parse(Console.ReadLine());
-                Console.Write("\nEnter Course Schedule (MM/DD/YYYY HH:MM): ");
-                DateTime ScheduleCourse = DateTime.Parse(Console.ReadLine());
-
-                this.TeacherID = TeacherID;
-                CourseCode = Code; //DSTALGO
-                CourseName = Name; //Student Name
-                CourseRoom = Room; //Data Structures & Algorithms
-                this.Units = Units; //Course Unit
-                this.MaxSlots = Slots; //Check maxmimum slots
-                this.Schedule = ScheduleCourse; //Schedule & Time of Course
-            } catch (Exception ex)
-            {
-                Console.Clear();
-                Console.WriteLine($"Error: {ex.Message}");
-            }
+            this.TeacherID = TeacherID;
+            CourseCode = Code; //DSTALGO
+            CourseName = Name; //Data Structures & Algorithms
+            CourseRoom = Room;
+            this.Units = Units; //Course Unit
+            this.MaxSlots = Slots; //Check maxmimum slots
+            this.Schedule = ScheduleCourse; //Schedule & Time of Course
         }
 
         public bool IsFull()
         {
-            return EnrolledStudent.Count() >= MaxSlots;
+            return AcceptedStudents.Count() >= MaxSlots;
+        }
+
+        public bool HasStudent(Students student)
+        {
+            return PendingStudents.FindIndex(student) != -1 || AcceptedStudents.Find(student) != -1;
         }
 
         public void EnrollStudent(Students student)
         {
-            EnrolledStudent.Add(student);
+            PendingStudents.Enqueue(student);
         }
 
-        public void DropStudent(Students student)
+        public void AcceptStudent(Students student)
         {
-            int index = EnrolledStudent.Find(student);
+            AcceptedStudents.Add(student);
+            student.Balance += Units * FeePerUnit;
+        }
+
+        public bool DropStudent(Students student)
+        {
+            int index = AcceptedStudents.Find(student);
             if (index != -1)
             {
-                EnrolledStudent.Remove(index);
+                AcceptedStudents.Remove(index);
+                student.Balance -= Units * FeePerUnit;
+                return true;
             }
+
+            bool Found = false;
+            int PendingCount = PendingStudents.Count();
+            for (int i = 0; i < PendingCount; i++)
+            {
+                Students kid = PendingStudents.Dequeue();
+                if (kid == student)
+                {
+                    Found = true;
+                }
+                else
+                {
+                    PendingStudents.Enqueue(kid);
+                }
+            }
+            return Found;
         }
 
     }

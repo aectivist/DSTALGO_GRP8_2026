@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static FinalProject_DSTALGO.SISProc;
 
 
 namespace FinalProject_DSTALGO
@@ -32,7 +33,6 @@ namespace FinalProject_DSTALGO
         public string Course { get; private set; }
         
         public double Balance { get; set; } = 0;
-        public string[] Classes { get; set; }
 
         public Students(string User, string Pass, int ID, string First, string Last)
         {
@@ -46,14 +46,14 @@ namespace FinalProject_DSTALGO
 
         public void CourseSelect()
         {
-            Console.WriteLine("LIST OF COURSES");
-            foreach (var (index, code) in BenildeCourses)
-            {
-                Console.WriteLine($"{index}: {code}");
-            }
-
             while (true)
             {
+                ColorWriteLine("LIST OF COURSES", 3);
+                foreach (var (index, code) in BenildeCourses)
+                {
+                    Console.WriteLine($"{index}: {code}");
+                }
+
                 Console.Write("Selected Course (enter number): ");
                 string? input = Console.ReadLine();
 
@@ -61,25 +61,24 @@ namespace FinalProject_DSTALGO
                     BenildeCourses.TryGetValue(selectedIndex, out string? courseCode))
                 {
                     Course = courseCode;
-                    Console.WriteLine($"Course updated to: {Course}");
+                    ColorWriteLine($"Course updated to: {Course}", 2);
                     break;
                 }
 
-                Console.WriteLine("Invalid selection. Please enter a valid course number.");
+                ColorWriteLine("Invalid selection. Please enter a valid course number.", 4);
+                ColorWriteLine("Press any key to return...", 7);
                 Console.ReadKey();
                 Console.Clear();
-                CourseSelect();
             }
         }
 
         public void Output()
         {
-            Console.WriteLine($"\nStudent ID: {this.StudentId}");
+            ColorWriteLine($"\nStudent ID: {this.StudentId}", 3);
             Console.WriteLine($"Name: {this.FirstName} {this.LastName}");
             Console.WriteLine($"Username: {this.Username}");
             Console.WriteLine($"Course: {this.Course}");
-            Console.WriteLine($"Outstanding Balance: {this.Balance}");
-            Console.WriteLine("Press any key...");
+            ColorWriteLine($"Outstanding Balance: {this.Balance}", 6);
         }
     }
 }

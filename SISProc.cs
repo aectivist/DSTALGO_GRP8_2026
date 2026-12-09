@@ -57,7 +57,6 @@ namespace FinalProject_DSTALGO
 {
     internal class SISProc 
     {
-        private string CurrentLoginID { get; set; }
 
         //Student's Store
         public ListArrayADT<Students> StudentStore = new ListArrayADT<Students>(100);
@@ -72,46 +71,48 @@ namespace FinalProject_DSTALGO
         
 
         public SISProc() {
-            Console.Clear();//in case the first didn't work
+            while (true){
+                Console.Clear();//in case the first didn't work
 
-            Console.WriteLine("\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██  \u001b[0;34m▐\u001b[0;94m█\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██  \u001b[0;34m▐\u001b[0;94m█\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m█████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0m");
-            Console.WriteLine("Authors: Valdepenas, Baguyo, Reyes, Olaes");//place your names here
-            Console.Write("\nWelcome to the Student Information System\nPlease select an option:\n1) Login\n2) Register\nx) Exit\nChoice: ");
-            string choice = Console.ReadLine();
-            Console.Clear();
-            if (choice == "1")
-            {
-                //make sure to do try except
-                Login();
-            }
-            else if (choice == "2")
-            {
-                Register();
-            }
-            else if (choice.ToLower() == "x")
-            {
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.WriteLine("Thanks for using the program!\nAuthors: Valdepenas, Baguyo, Reyes, Olaes");
-                Console.ForegroundColor = ConsoleColor.White;
-                Environment.Exit(0);
-            }
-            else
-            {
-                //do a try except
-                Console.WriteLine("Invalid choice. Please try again.");
-                new SISProc(); // Restart the process for valid input
+                Console.WriteLine("\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m    \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██  \u001b[0;34m▐\u001b[0;94m█\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m    \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m   \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██  \u001b[0;34m▐\u001b[0;94m█\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0m\n\u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m      \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;94m  \u001b[0;34m▐\u001b[0;94m██\u001b[0;34m  \u001b[0;37m \u001b[0;34m▐\u001b[0;94m██ \u001b[0;34m▐\u001b[0;94m██\u001b[0;37m \u001b[0;34m▐\u001b[0;94m█████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0;37m \u001b[0;34m▐\u001b[0;94m██████\u001b[0m");
+                ColorWriteLine("Authors: Valdepenas, Baguyo, Reyes, Olaes", 8);//place your names here
+                Console.Write("\nWelcome to the Student Information System\nPlease select an option:\n1: Login\n2: Register\nx: Exit\nChoice: ");
+                string choice = Console.ReadLine();
+                Console.Clear();
+                if (choice == "1")
+                {
+                    //make sure to do try except
+                    Login();
+                }
+                else if (choice == "2")
+                {
+                    Register();
+                }
+                else if (choice.ToLower() == "x")
+                {
+                    ColorWriteLine("Thanks for using the program!\nAuthors: Valdepenas, Baguyo, Reyes, Olaes", 1);
+                    Environment.Exit(0);
+                }
+                else
+                {
+                    //do a try except
+                    ColorWriteLine("Invalid choice. Please try again.", 4);
+                    ColorWriteLine("Press any key to return...", 7);
+                    Console.ReadKey();
+                    // Restart the process for valid input
+                }
             }
         }
 
         void Login()
         { //STUDENT LOGIN
             Console.Clear();
-            Console.WriteLine("LOGIN PAGE \nAre you a student or a teacher? \n1:Student\n2:Teacher\nX:Exit");
+            ColorWriteLine("LOGIN PAGE \nAre you a student or a teacher? \n1:Student\n2:Teacher\nX:Back", 3);
             string choice = Convert.ToString(Console.ReadLine());
             if (choice == "1") //Student Login
             {
                 Console.Clear();
-                Console.WriteLine("LOGIN");
+                ColorWriteLine("LOGIN", 3);
 
                 Console.Write("Please Enter Your Username: ");
                 string Username = Console.ReadLine();
@@ -127,21 +128,20 @@ namespace FinalProject_DSTALGO
                     if (student.Username.ToLower() == Username.ToLower() &&
                         student.Password == Password)
                     {
-                        CurrentLoginID = student.StudentId.ToString();
 
                         Console.Clear();
-                        Console.WriteLine($"Welcome {student.LastName}, {student.FirstName}!");
+                        ColorWriteLine($"Welcome {student.LastName}, {student.FirstName}!", 2);
 
 
-                        Dashboard dashboard = new Dashboard();
+                        Dashboard dashboard = new Dashboard(this);
                         dashboard.StudentDashboard(student);
                         return;
                     }
                 }
 
                 // No matching student account
-                Console.WriteLine("\nInvalid username or password.");
-                Console.WriteLine("Press any key to return...");
+                ColorWriteLine("\nInvalid username or password.", 4);
+                ColorWriteLine("Press any key to return...", 7);
                 Console.ReadKey();
 
                 Login();
@@ -149,7 +149,7 @@ namespace FinalProject_DSTALGO
             else if (choice == "2") //Teacher Login
             {
                 Console.Clear();
-                Console.WriteLine("LOGIN");
+                ColorWriteLine("LOGIN", 3);
 
                 Console.Write("Please Enter Your Username: ");
                 string Username = Console.ReadLine();
@@ -163,22 +163,21 @@ namespace FinalProject_DSTALGO
                     Teachers teacher = TeacherStore.Get(i);
 
                     if (teacher.Username.ToLower() == Username.ToLower() &&
-                        teacher.Password.ToLower() == Password.ToLower())
+                        teacher.Password == Password)
                     {
-                        CurrentLoginID = teacher.teacherId.ToString();
 
                         Console.Clear();
-                        Console.WriteLine($"Welcome {teacher.LastName}, {teacher.FirstName}!");
+                        ColorWriteLine($"Welcome {teacher.LastName}, {teacher.FirstName}!", 2);
 
-                        Dashboard dashboard = new Dashboard();
+                        Dashboard dashboard = new Dashboard(this);
                         dashboard.TeacherDashboard(teacher);
                         return;
                     }
                 }
 
                 // No matching student account
-                Console.WriteLine("\nInvalid username or password.");
-                Console.WriteLine("Press any key to return...");
+                ColorWriteLine("\nInvalid username or password.", 4);
+                ColorWriteLine("Press any key to return...", 7);
                 Console.ReadKey();
 
                 Login();
@@ -187,18 +186,20 @@ namespace FinalProject_DSTALGO
             else if (choice.ToLower() == "x")
             {
                 Console.Clear();
-                new SISProc();
+                return;
             }
             else
             {
-                Console.WriteLine("Invalid choice. Please try again.");
+                ColorWriteLine("Invalid choice. Please try again.", 4);
+                ColorWriteLine("Press any key to return...", 7);
+                Console.ReadKey();
                 Login(); // Call Login again for valid input)
             }
         }
 
         void Register()
         {
-            Console.WriteLine("REGISTRATION\nWhat are you registering as? \n1:Student\n2:Teacher\nx:Back");
+            ColorWriteLine("REGISTRATION\nWhat are you registering as? \n1:Student\n2:Teacher\nx:Back", 3);
             Console.Write("\nChoice: ");
             
             string choice = Console.ReadLine();
@@ -207,10 +208,16 @@ namespace FinalProject_DSTALGO
 
             if (choice == "1")
             {
-                Console.WriteLine("STUDENT REGISTRATION\nPlease input the following information.");
+                ColorWriteLine("STUDENT REGISTRATION\nPlease input the following information.", 3);
                 // Implement student registration logic here
                 Console.Write("\nUsername: ");
                 string User = Console.ReadLine();
+                if (UsernameTaken(User))
+                {
+                    ColorWriteLine("That username is already taken. Please try a different one.\n", 4);
+                    Register();
+                    return;
+                }
                 Console.Write("Password: ");
                 string Pass = Console.ReadLine();
                 Console.Write("First Name: ");
@@ -222,7 +229,7 @@ namespace FinalProject_DSTALGO
                 Students student = new Students(User, Pass, StudentID, First, Last);
                 StudentStore.Add(student);
 
-                Console.WriteLine("Registered! Click Enter to Log In.");
+                ColorWriteLine("Registered! Click Enter to Log In.", 2);
                 Console.ReadKey();
                 Console.Clear();
                 Login();
@@ -230,12 +237,18 @@ namespace FinalProject_DSTALGO
             }
             else if (choice == "2")
             {
-                Console.Write("TEACHER REGISTRATION\nPlease input the code to begin: ");
+                ColorWrite("TEACHER REGISTRATION\nPlease input the code to begin: ", 3);
                 if (Console.ReadLine() == "1234")
                 {
                     Console.WriteLine("Please input the following information.");
                     Console.Write("\nUsername: ");
                     string User = Console.ReadLine();
+                    if (UsernameTaken(User))
+                    {
+                        ColorWriteLine("That username is already taken. Please try a different one.\n", 4);
+                        Register();
+                        return;
+                    }
                     Console.Write("Password: ");
                     string Pass = Console.ReadLine();
                     Console.Write("First Name: ");
@@ -247,26 +260,96 @@ namespace FinalProject_DSTALGO
                     Teachers teacher = new Teachers(User, Pass, TeacherID, First, Last);
                     TeacherStore.Add(teacher);
                     
-                    Console.WriteLine("Registered! Click Enter to Log In.");
+                    ColorWriteLine("Registered! Click Enter to Log In.", 2);
                     Console.ReadKey();
                     Console.Clear();
                     Login();
                 }
                 else
                 {
-                    Console.WriteLine("Invalid code. Registration failed.");
+                    ColorWriteLine("Invalid code. Registration failed.", 4);
                     Register(); // Call Register again for valid input
                 }
             }
             else if (choice.ToLower() == "x")
             {
-                new SISProc();
+                return;
             }
             else
             {
-                Console.WriteLine("Invalid choice. Please try again.");
+                ColorWriteLine("Invalid choice. Please try again.", 4);
                 Register(); // Call Register again for valid input
             }
+        }
+
+        bool UsernameTaken(string User)
+        {
+            for (int i = 0; i < StudentStore.Count(); i++)
+            {
+                Students student = StudentStore.Get(i);
+                if (student != null && student.Username.ToLower() == User.ToLower())
+                {
+                    return true;
+                }
+            }
+            for (int i = 0; i < TeacherStore.Count(); i++)
+            {
+                Teachers teacher = TeacherStore.Get(i);
+                if (teacher != null && teacher.Username.ToLower() == User.ToLower())
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public static void ColorWriteLine(string text, int color)
+        {
+            ColorWrite(text, color);
+            Console.WriteLine();
+        }
+
+        public static void ColorWrite(string text, int color)
+        {
+            if (color == 1)
+            {
+                Console.ForegroundColor = ConsoleColor.Blue;
+            }
+            else if (color == 2)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+            }
+            else if (color == 3)
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+            }
+            else if (color == 4)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+            }
+            else if (color == 5)
+            {
+                Console.ForegroundColor = ConsoleColor.Magenta;
+            }
+            else if (color == 6)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+            }
+            else if (color == 7)
+            {
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+            }
+            else if (color == 8)
+            {
+                Console.ForegroundColor = ConsoleColor.DarkCyan;
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.White;
+            }
+
+            Console.Write(text);
+            Console.ForegroundColor = ConsoleColor.White;
         }
 
 
@@ -297,6 +380,19 @@ namespace FinalProject_DSTALGO
         public ListArrayADT<Course> RetrieveCourseData()
         {
             return CourseOfferings;
+        }
+
+        public Course? RetrieveCourseBasedOnCode(string CourseCode)
+        {
+            for (int i = 0; i < CourseOfferings.Count(); i++)
+            {
+                Course Classes = CourseOfferings.Get(i);
+                if (Classes != null && Classes.CourseCode.ToLower() == CourseCode.ToLower())
+                {
+                    return Classes;
+                }
+            }
+            return null;
         }
 
         //POST - returns true if item was updated, otherwise returns false
@@ -344,16 +440,140 @@ namespace FinalProject_DSTALGO
             return false;
         }
 
-        /*
-         TODO (finish later): status-code workaround for the API methods
-         - Swap the bool returns (POST/PUT/DELETE) for status codes so callers know WHY something failed,
-           e.g. an enum or int modeled after HTTP:
-             200 OK, 201 Created, 400 Bad Request (invalid input), 404 Not Found (ID not in store),
-             409 Conflict (duplicate username/course code), 507 Store Full (ListArrayADT capacity hit), 500 Error (exception)
-         - Finish PUT (EditStudentInfo / EditTeacherInfo / EditCourseInfo): find by ID, replace, return 200 or 404.
-         - Use these codes in Dashboard's teacher "Editting" option (currently prints "FIX THIS ASAP")
-           to show the right message instead of the generic catch block.
-        */
+        //PUT - returns true if item was updated, otherwise returns false
+        public bool EditStudentInfo(Students item)
+        {
+            try
+            {
+                for (int i = 0; i < StudentStore.Count(); i++)
+                {
+                    Students ListOfStudents = StudentStore.Get(i);
+                    if (ListOfStudents != null && ListOfStudents.StudentId == item.StudentId)
+                    {
+                        StudentStore.Set(i, item);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+
+        }
+
+        public bool EditTeacherInfo(Teachers item)
+        {
+            try
+            {
+                for (int i = 0; i < TeacherStore.Count(); i++)
+                {
+                    Teachers ListOfTeachers = TeacherStore.Get(i);
+                    if (ListOfTeachers != null && ListOfTeachers.teacherId == item.teacherId)
+                    {
+                        TeacherStore.Set(i, item);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        public bool EditCourseInfo(Course item)
+        {
+            try
+            {
+                for (int i = 0; i < CourseOfferings.Count(); i++)
+                {
+                    Course Classes = CourseOfferings.Get(i);
+                    if (Classes != null && Classes.CourseCode.ToLower() == item.CourseCode.ToLower())
+                    {
+                        Classes.CourseName = item.CourseName;
+                        Classes.CourseRoom = item.CourseRoom;
+                        Classes.Units = item.Units;
+                        Classes.MaxSlots = item.MaxSlots;
+                        Classes.Schedule = item.Schedule;
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        //DELETE - returns true if an item is deleted, otherwise it remains false
+        public bool DeleteStudentInfo(int studentId)
+        {
+            try
+            {
+                for (int i = 0; i < StudentStore.Count(); i++)
+                {
+                    Students ListOfStudents = StudentStore.Get(i);
+                    if (ListOfStudents != null && ListOfStudents.StudentId == studentId)
+                    {
+                        StudentStore.Remove(i);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        public bool DeleteTeacherInfo(int teacherId)
+        {
+            try
+            {
+                for (int i = 0; i < TeacherStore.Count(); i++)
+                {
+                    Teachers ListOfTeachers = TeacherStore.Get(i);
+                    if (ListOfTeachers != null && ListOfTeachers.teacherId == teacherId)
+                    {
+                        TeacherStore.Remove(i);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+        public bool DeleteCourseInfo(string courseCode)
+        {
+            try
+            {
+                for (int i = 0; i < CourseOfferings.Count(); i++)
+                {
+                    Course Classes = CourseOfferings.Get(i);
+                    if (Classes != null && Classes.CourseCode.ToLower() == courseCode.ToLower())
+                    {
+                        CourseOfferings.Remove(i);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+            return false;
+        }
+
+
 
         //PUT - returns true if an item is updated, otherwise it remains false
         //public bool EditStudentInfo(Students item)

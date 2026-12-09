@@ -5,7 +5,7 @@
         static void Main(string[] args)
         { 
             //Underlying API
-            SISProc SIS = new SISProc();
+            new SISProc();
 
             /*
              NOTE FOR PROGRAMMER (me, IN CASE YOU FORGET!):
@@ -19,6 +19,8 @@
             Dashboard - our main class for holding student and teacher dashboard. My aim was to implement this in a seperate class because SISProc got too heavy.
 
             5 different classes, each with their own different purpose. This allows Main() to ultimately be free, allowing anyone to add their other classes/programs into main.
+
+            ANOTHER THING TO NOTE, each login utilizes not sessions, but passes the entire user info as an argument to the next function (dashboard)
 
             May be bad practice, Idek. I may be in the wrong here either, but again this is just me winging it atp :p - az
              */

@@ -27,8 +27,7 @@ namespace FinalProject_DSTALGO
             Console.WriteLine($"\nStudent ID: {this.teacherId}");
             Console.WriteLine($"Name: {this.FirstName} {this.LastName}");
             Console.WriteLine($"Username: {this.Username}");
-            Console.WriteLine("Press any key...");
-            SISProc SIS = new SISProc();
+            return;
         }
     }
 

@@ -30,6 +30,18 @@ namespace FinalProject_DSTALGO
             count++;
         }
 
+        public void Set(int i, T item)
+        {
+            if (i < 0 || i >= count)
+            {
+                throw new Exception("Invalid index!");
+
+            } else
+            {
+                array[i] = item;
+            }
+        }
+
         public void Insert(int index, T item)
         {
             if (count == array.Length)
@@ -94,7 +106,7 @@ namespace FinalProject_DSTALGO
             return -1;
         }
 
-        public void Display()//wdym by this kim T~T
+        public void Display()
         {
             if (IsEmpty())
             {
@@ -167,6 +179,20 @@ namespace FinalProject_DSTALGO
             count--;
             return item;
         }
+
+        public void Display()
+        {
+            if (IsEmpty())
+            {
+                throw new Exception("List is empty!");
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine(items[(front + i) % items.Length]);
+            }
+        }
+
         public T Peek()
         {
             if (count == 0)
@@ -187,12 +213,24 @@ namespace FinalProject_DSTALGO
         {
             for (int i = 0; i < count; i++)
             {
-                if(items[i].Equals(item))
+                int actualIndex = (front + i) % items.Length;
+                if(items[actualIndex].Equals(item))
                 {
                     return i;
                 }
             }
             return -1;
+        }
+        public T Find(int index)
+        {
+            if (index < 0 || index >= count)
+            {
+                throw new InvalidOperationException("Invalid index");
+            }
+
+            int actualIndex = (front + index) % items.Length;
+
+            return items[actualIndex];
         }
     }
 
