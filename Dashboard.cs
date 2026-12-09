@@ -91,7 +91,9 @@ TODOS:
                 }
                 else if (choice == "2")
                 {
-                    ColorWrite("What would you like to do? \n1: View Course Offerings\n2: Enroll in a Course\n3: Drop a Course\nChoice: ", 3);
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.Write("What would you like to do? \n1: View Course Offerings\n2: Enroll in a Course\n3: Drop a Course\nChoice: ");
+                    Console.ForegroundColor = ConsoleColor.White;
                     string decision = Console.ReadLine();
                     if (decision == "1")
                     {
@@ -236,7 +238,9 @@ TODOS:
                     try
                     {
                         Console.Clear();
-                        ColorWrite("CLASS/ENROLLMENT DETAILS PAGE\n1: View Current Courses\n2: Create a Course\n3: Edit a Course\n4: Delete a Course\nChoice: ", 3);
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        Console.Write("CLASS/ENROLLMENT DETAILS PAGE\n1: View Current Courses\n2: Create a Course\n3: Edit a Course\n4: Delete a Course\nChoice: ");
+                        Console.ForegroundColor = ConsoleColor.White;
                         string decision = Console.ReadLine();
                         if (decision == "1") // VIEW COURSE
                         {
@@ -279,10 +283,14 @@ TODOS:
                                     int Units = int.Parse(Console.ReadLine());
                                     Console.Write("\nEnter Maximum Slots: ");
                                     int Slots = int.Parse(Console.ReadLine());
-                                    Console.Write("\nEnter Course Schedule (MM/DD/YYYY HH:MM): ");
-                                    DateTime ScheduleCourse = DateTime.Parse(Console.ReadLine());
+                                    Console.Write("\nDays: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday\nEnter Course Schedule (Day HH:MM): ");
+                                    string ScheduleCourse = ReadSchedule();
 
-                                    if (Units <= 0 || Slots <= 0)
+                                    if (ScheduleCourse == null)
+                                    {
+                                        ColorWriteLine("Invalid schedule. Please enter a day and time like Monday 09:00.", 4);
+                                    }
+                                    else if (Units <= 0 || Slots <= 0)
                                     {
                                         ColorWriteLine("Units and Maximum Slots must be more than 0. Please try again.", 4);
                                     }
@@ -321,10 +329,14 @@ TODOS:
                                 int Units = int.Parse(Console.ReadLine());
                                 Console.Write("Enter Maximum Slots: ");
                                 int Slots = int.Parse(Console.ReadLine());
-                                Console.Write("Enter Course Schedule (MM/DD/YYYY HH:MM): ");
-                                DateTime ScheduleCourse = DateTime.Parse(Console.ReadLine());
+                                Console.Write("Days: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday\nEnter Course Schedule (Day HH:MM): ");
+                                string ScheduleCourse = ReadSchedule();
 
-                                if (Units <= 0 || Slots <= 0)
+                                if (ScheduleCourse == null)
+                                {
+                                    ColorWriteLine("Invalid schedule. Please enter a day and time like Monday 09:00.", 4);
+                                }
+                                else if (Units <= 0 || Slots <= 0)
                                 {
                                     ColorWriteLine("Units and Maximum Slots must be more than 0. Please try again.", 4);
                                 }
@@ -392,7 +404,9 @@ TODOS:
                 else if (choice == "3")
                 {
                     Console.Clear();
-                    ColorWrite("STUDENT MANAGEMENT\n1: View Pending Students\n2: Approve/Reject Students\n3: View Accepted Students\nChoice: ", 3);
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.Write("STUDENT MANAGEMENT\n1: View Pending Students\n2: Approve/Reject Students\n3: View Accepted Students\nChoice: ");
+                    Console.ForegroundColor = ConsoleColor.White;
                     string UserInput = Console.ReadLine();
 
                     if (UserInput != "1" && UserInput != "2" && UserInput != "3")
@@ -429,7 +443,9 @@ TODOS:
                                 Students CurrentKid = FoundCourse.PendingStudents.Peek();
                                 ColorWriteLine("Current Student: ", 3);
                                 CurrentKid.Output();
-                                ColorWrite("\nAccept? Y/N (X to stop): ", 6);
+                                Console.ForegroundColor = ConsoleColor.Yellow;
+                                Console.Write("\nAccept? Y/N (X to stop): ");
+                                Console.ForegroundColor = ConsoleColor.White;
                                 string AcceptChoice = Console.ReadLine();
 
                                 if (AcceptChoice.ToLower() == "y")
@@ -530,6 +546,24 @@ TODOS:
                 }
             }
             return false;
+        }
+
+        string? ReadSchedule()
+        {
+            string[] Days = { "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" };
+            string[] Parts = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (Parts.Length != 2)
+            {
+                return null;
+            }
+            for (int i = 0; i < Days.Length; i++)
+            {
+                if (Days[i].ToLower() == Parts[0].ToLower() && DateTime.TryParse(Parts[1], out DateTime Time))
+                {
+                    return $"{Days[i]} {Time.ToString("HH:mm")}";
+                }
+            }
+            return null;
         }
 
         void DisplayCourse(Course Classes)

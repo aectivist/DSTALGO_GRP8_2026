@@ -66,7 +66,7 @@ namespace FinalProject_DSTALGO
 
         //Course Offerings Store
         public ListArrayADT<Course> CourseOfferings = new ListArrayADT<Course>(100);
-
+        private int triplechecks = 0;
 
         
 
@@ -140,11 +140,22 @@ namespace FinalProject_DSTALGO
                 }
 
                 // No matching student account
-                ColorWriteLine("\nInvalid username or password.", 4);
-                ColorWriteLine("Press any key to return...", 7);
-                Console.ReadKey();
+                if (triplechecks <= 3)
+                {
+                    triplechecks++;
+                    ColorWriteLine("\nInvalid username or password.", 4);
+                    ColorWriteLine("Press any key to return...", 7);
+                    Console.ReadKey();
+                }else
+                {
+                    ColorWriteLine("Session burned. Please reset the program again.", 4);
+                    ColorWriteLine("Press any key to return...", 7);
+                    Console.ReadKey();
+                    Environment.Exit(0);
+                }
 
-                Login();
+
+                    Login();
             }
             else if (choice == "2") //Teacher Login
             {

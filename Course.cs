@@ -17,14 +17,14 @@ namespace FinalProject_DSTALGO
         public string CourseName { get; set; }
         public int Units { get; set; }
         public int MaxSlots { get; set; }
-        public DateTime Schedule { get; set; }
+        public string Schedule { get; set; }
         public string CourseRoom { get; set; }
         public StackADT<Students> AcceptedStudents { get; set; } = new StackADT<Students>(100);
 
         public QueueADT<Students> PendingStudents = new QueueADT<Students>(100);
 
 
-        public Course(int TeacherID, string Code, string Name, string Room, int Units, int Slots, DateTime ScheduleCourse)
+        public Course(int TeacherID, string Code, string Name, string Room, int Units, int Slots, string ScheduleCourse)
         {
             this.TeacherID = TeacherID;
             CourseCode = Code; //DSTALGO
