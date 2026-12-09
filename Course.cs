@@ -19,7 +19,7 @@ namespace FinalProject_DSTALGO
         public int MaxSlots { get; set; }
         public DateTime Schedule { get; set; }
         public string CourseRoom { get; set; }
-        public ListArrayADT<Students> AcceptedStudents { get; set; } = new ListArrayADT<Students>(100);
+        public StackADT<Students> AcceptedStudents { get; set; } = new StackADT<Students>(100);
 
         public QueueADT<Students> PendingStudents = new QueueADT<Students>(100);
 
@@ -28,8 +28,8 @@ namespace FinalProject_DSTALGO
         {
             this.TeacherID = TeacherID;
             CourseCode = Code; //DSTALGO
-            CourseName = Name; //Data Structures & Algorithms
-            CourseRoom = Room;
+            CourseName = Name; //Student Name
+            CourseRoom = Room; //Data Structures & Algorithms
             this.Units = Units; //Course Unit
             this.MaxSlots = Slots; //Check maxmimum slots
             this.Schedule = ScheduleCourse; //Schedule & Time of Course
@@ -52,16 +52,24 @@ namespace FinalProject_DSTALGO
 
         public void AcceptStudent(Students student)
         {
-            AcceptedStudents.Add(student);
+            AcceptedStudents.Push(student);
             student.Balance += Units * FeePerUnit;
         }
 
         public bool DropStudent(Students student)
         {
-            int index = AcceptedStudents.Find(student);
-            if (index != -1)
+            if (AcceptedStudents.Find(student) != -1)
             {
-                AcceptedStudents.Remove(index);
+                StackADT<Students> Temp = new StackADT<Students>(AcceptedStudents.Count());
+                while (AcceptedStudents.Peek() != student)
+                {
+                    Temp.Push(AcceptedStudents.Pop());
+                }
+                AcceptedStudents.Pop();
+                while (!Temp.IsEmpty())
+                {
+                    AcceptedStudents.Push(Temp.Pop());
+                }
                 student.Balance -= Units * FeePerUnit;
                 return true;
             }

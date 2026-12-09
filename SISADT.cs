@@ -106,7 +106,7 @@ namespace FinalProject_DSTALGO
             return -1;
         }
 
-        public void Display()
+        public void Display()//wdym by this kim T~T
         {
             if (IsEmpty())
             {
@@ -279,7 +279,26 @@ namespace FinalProject_DSTALGO
         {
             return top == items.Length - 1;
         }
-      
+        public int Find(T item)
+        {
+            for (int i = 0; i <= top; i++)
+            {
+                if (items[i].Equals(item))
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        public T Get(int index)
+        {
+            if (index < 0 || index > top)
+            {
+                throw new InvalidOperationException("Invalid index");
+            }
+            return items[index];
+        }
+
     }
 
 }
